@@ -6,27 +6,24 @@ on:
       - main
 
 
-jobs:
+jobs: 
   check:
     runs-on: ubuntu-latest
-    steps: 
-      - name: First step
-        run: echo "Success"
-        
-      - name: Test failure condition
-        if: failure()
-        run: echo "A previous step failed"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Test always
-        if: always()
-        run: echo "This step still runs!"
-
-  deploy: 
-    needs: check
-    runs-on: ubuntu-latest
-    steps: 
       - name: Check JavaScript
         run: node --check index.js
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploying
+        run: echo "Deploying Fitness Tracker"
+       
+      
         
 
      
