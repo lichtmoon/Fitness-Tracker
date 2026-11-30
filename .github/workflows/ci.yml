@@ -12,10 +12,7 @@ jobs:
     steps: 
       - name: First step
         run: echo "Success"
-
-      - name: Test a failure
-        run: exit 1
-
+        
       - name: Test failure condition
         if: failure()
         run: echo "A previous step failed"
