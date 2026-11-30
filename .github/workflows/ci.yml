@@ -11,21 +11,22 @@ jobs:
     runs-on: ubuntu-latest
     steps: 
       - name: First step
-        run: echo "Hello"
+        run: echo "Success"
 
-      - name: Second Step
-        run: echo "I am learning YAML"
+      - name: Test a failure
+        run: exit 1
 
-      - name: Third Step
-        run: echo "Trying to actually learn it"
-
-      - name: Final Step
-        run: echo "Currently doing actual practice"
+      - name: Test always
+        if: always()
+        run: echo "This step still runs!"
 
   deploy: 
     needs: check
     runs-on: ubuntu-latest
     steps: 
-      - name: After checking Step
-        run: echo "Deploying the Final Steps"
+      - name: Check JavaScript
+        run: node --check index.js
+        
+
+     
 
