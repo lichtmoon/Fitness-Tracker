@@ -17,7 +17,7 @@ jobs:
         run: echo "I am learning YAML"
 
       - name: Third Step
-        run: "Trying to actually learn it"
+        run: echo "Trying to actually learn it"
 
       - name: Final Step
-        run: "Currently doing actual practice"
+        run: echo "Currently doing actual practice"
