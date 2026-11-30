@@ -10,5 +10,14 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps: 
-      - name: Show a message
-        run: echo "Hello from GitHub Actions!"
+      - name: First step
+        run: echo "Hello"
+
+      - name: Second Step
+        run: echo "I am learning YAML"
+
+      - name: Third Step
+        run: "Trying to actually learn it"
+
+      - name: Final Step
+        run: "Currently doing actual practice"
