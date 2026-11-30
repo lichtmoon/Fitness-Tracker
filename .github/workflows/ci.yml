@@ -16,6 +16,10 @@ jobs:
       - name: Test a failure
         run: exit 1
 
+      - name: Test failure condition
+        if: failure()
+        run: echo "A previous step failed"
+
       - name: Test always
         if: always()
         run: echo "This step still runs!"
