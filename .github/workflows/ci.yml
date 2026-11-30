@@ -25,6 +25,10 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     steps:
+
+      - name: Configure Github pages
+        run: actions/configure-page@v5
+        
       - name: deploying
         run: echo "Deploying Fitness Tracker"
        
