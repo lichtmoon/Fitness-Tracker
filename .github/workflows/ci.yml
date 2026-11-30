@@ -21,3 +21,11 @@ jobs:
 
       - name: Final Step
         run: echo "Currently doing actual practice"
+
+  deploy: 
+    needs: check
+    runs-on: ubuntu-latest
+    steps: 
+      - name: After checking Step
+        run: echo "Deploying the Final Steps"
+
