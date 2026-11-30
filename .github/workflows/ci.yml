@@ -5,14 +5,18 @@ on:
     branches:
       - main
 
-
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  
 jobs: 
   check:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
+
       - name: Setup node js
         uses: actions/setup-node@v4
         with:
@@ -26,11 +30,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
-      - name: Configure Github pages
-        run: actions/configure-page@v5
-        
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub page
+        uses: actions/configure-pages@v5
+      
+      - name: Upload website files
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+
       - name: deploying
-        run: echo "Deploying Fitness Tracker"
+        run: echo "Fitness Tracker already Deployed"
        
       
         
