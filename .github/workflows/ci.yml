@@ -9,6 +9,6 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-
-    steps: Show a message
-    run: echo "Hello from GitHub Actions!"
+    steps: 
+      - name: Show a message
+        run: echo "Hello from GitHub Actions!"
