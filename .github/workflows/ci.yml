@@ -25,7 +25,7 @@ jobs:
       - name: Check JavaScript
         run: node --check index.js
 
-  deploy:
+  build:
     needs: check
     runs-on: ubuntu-latest
     steps:
@@ -41,13 +41,21 @@ jobs:
         with:
           path: '.'
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
       - name: Deploy to GitHub pages
         id: deployment
         uses: actions/deploy-pages@v4
 
 
-      - name: deploying
-        run: echo "Fitness Tracker already Deployed"
+
+
        
       
         
