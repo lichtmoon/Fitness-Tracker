@@ -118,6 +118,8 @@ const addMore = document.querySelector(".add-more")
 
 const viewAllBtn = document.querySelector(".view-all-btn")
 
+const searchInput = document.querySelector(".search-input")
+
 let diarySelectedDate;
 
 
@@ -777,10 +779,10 @@ function calculateNutrition(food, servingGrams) {
 }
 
 
-function renderFoodList() {
+function renderFoodList(foodList) {
     foodItemDiv.innerHTML = ""
 
-  food.forEach((item) => {
+  foodList.forEach((item) => {
     const mealsContainer = document.createElement("div");
     mealsContainer.classList.add("meals-container");
     mealsContainer.addEventListener("click", ()=> {
@@ -849,7 +851,7 @@ foodItemDiv.appendChild(mealsContainer);
 
 }
 
-renderFoodList() 
+renderFoodList(food) 
 
 
 
@@ -2416,3 +2418,34 @@ let imgURL;
     }
    
   }
+
+
+  /* Search-food feature */
+
+  function SearchFood() {
+    foodItemDiv.innerHTML = "";
+
+    const searchValue = searchInput.value.toLowerCase();
+
+    const foodSearch = food.filter((item) => item.name.toLowerCase().includes(searchValue));
+
+    
+    if(foodSearch.length === 0) {
+      const textFood = document.createElement("p")
+      textFood.classList.add("text-food")
+      textFood.textContent = "No food found"
+
+      foodItemDiv.appendChild(textFood)
+    } else {
+      renderFoodList(foodSearch)
+    }
+    
+
+    
+  }
+
+  searchInput.addEventListener("input", ()=> {
+    SearchFood() 
+
+   
+  })
