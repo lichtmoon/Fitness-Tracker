@@ -2437,7 +2437,14 @@ let imgURL;
 
       foodItemDiv.appendChild(textFood)
     } else {
+      const text = document.createElement("p")
+      text.classList.add("text-food")
+      text.textContent = "Type what food"
+
+      foodItemDiv.appendChild(text)
       renderFoodList(foodSearch)
+
+  
     }
     
 
